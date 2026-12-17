@@ -1,0 +1,234 @@
+
+/* ========================================
+   SECCIÓN CLIENTES
+======================================== */
+
+.clientsSection {
+  padding: 100px 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 2rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ========================================
+   TÍTULO
+======================================== */
+
+.clientsTitle {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 70px;
+  color: #1f2e02;
+}
+
+/* ========================================
+   SLIDER CON FADE EN BORDES
+======================================== */
+
+.clientsSlider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/* ========================================
+   TRACK ANIMADO
+======================================== */
+
+.clientsTrack {
+  display: flex;
+  align-items: center;
+  gap: 90px;
+  width: max-content;
+  animation: scrollClients 45s linear infinite;
+}
+
+/* Pausa al pasar el cursor */
+
+.clientsSlider:hover .clientsTrack {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   LOGOTIPOS
+======================================== */
+
+.clientItem {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clientImage {
+  width: auto;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease,
+    opacity 0.4s ease;
+}
+
+/* Logos destacados */
+
+.featured .clientImage {
+  max-height: 75px;
+}
+
+/* Efecto hover */
+
+.clientItem:hover .clientImage {
+  transform: scale(1.08);
+}
+
+/* ========================================
+   ANIMACIÓN INFINITA
+======================================== */
+
+@keyframes scrollClients {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ========================================
+   FRANJA DE AUTORIDAD
+======================================== */
+
+.authorityBar {
+  margin-top: 70px;
+
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Tarjetas */
+
+.authorityItem {
+  background: #fafafa;
+  padding: 28px 35px;
+  border-radius: 12px;
+  min-width: 220px;
+
+  transition: all 0.35s ease;
+
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Interacción */
+
+.authorityItem:hover {
+  transform: translateY(-6px);
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Números */
+
+.authorityNumber {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto secundario */
+
+.authorityItem p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.65);
+  line-height: 1.4;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .clientsSection {
+    padding: 70px 0;
+  }
+
+  .clientsTitle {
+    font-size: 1.5rem;
+    margin-bottom: 50px;
+  }
+
+  .clientsTrack {
+    gap: 40px;
+  }
+
+  .clientImage {
+    max-height: 40px;
+  }
+
+  .featured .clientImage {
+    max-height: 55px;
+  }
+
+  .authorityBar {
+    gap: 40px;
+    margin-top: 50px;
+  }
+
+  .authorityNumber {
+    font-size: 22px;
+  }
+
+  .authorityItem {
+    min-width: 200px;
+    padding: 24px;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .clientsTrack {
+    animation: none;
+  }
+
+  .clientImage,
+  .authorityItem {
+    transition: none;
+  }
+}

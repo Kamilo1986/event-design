@@ -1,0 +1,300 @@
+
+/* ========================================
+   SECCIÓN CTA
+======================================== */
+
+.contactSection {
+  width: 100%;
+  padding: 5rem 0;
+  background: linear-gradient(
+    to bottom,
+    #f6f7f3,
+    #ffffff
+  );
+}
+
+.contactContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========================================
+   DISTRIBUCIÓN
+======================================== */
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 4rem;
+}
+
+.contentColumn,
+.imageColumn {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   CONTENIDO
+======================================== */
+
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: var(--olive-700);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.contactTitle {
+  max-width: 510px;
+  margin: 0 0 1.3rem;
+  color: var(--olive-900);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.contactDescription {
+  max-width: 490px;
+  margin: 0 0 1.6rem;
+  color: #666b5e;
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+/* ========================================
+   BENEFICIOS
+======================================== */
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.benefits span {
+  color: #505746;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ========================================
+   BOTÓN CTA
+======================================== */
+
+.oliveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 52px;
+  padding: 0.9rem 1.8rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--olive-700);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.oliveButton:hover {
+  background-color: var(--olive-800);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(31, 46, 2, 0.18);
+}
+
+.oliveButton span {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.oliveButton:hover span {
+  transform: translateX(4px);
+}
+
+.oliveButton:focus-visible {
+  outline: 3px solid var(--olive-600);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TEXTO COMPLEMENTARIO
+======================================== */
+
+.formNote {
+  margin: 17px 0 0;
+  color: #85897c;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CARRUSEL
+======================================== */
+
+.imageColumn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imageCarousel {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #e9ecdf;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.eventImage {
+  object-fit: cover;
+  animation: imageFade 0.7s ease;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 65px 25px 25px;
+  background: linear-gradient(
+    to top,
+    rgba(20, 30, 8, 0.78),
+    transparent
+  );
+  color: #ffffff;
+}
+
+.imageOverlay span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.imageOverlay p {
+  margin: 8px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ========================================
+   ANIMACIÓN
+======================================== */
+
+@keyframes imageFade {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 992px) {
+  .contactGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .imageCarousel {
+    height: 330px;
+  }
+
+  .contactTitle {
+    font-size: 2.1rem;
+  }
+}
+
+/* ========================================
+   MÓVILES
+======================================== */
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 3.5rem 0;
+  }
+
+  .contactContainer {
+    padding: 0 18px;
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .contactTitle {
+    font-size: 2rem;
+  }
+
+  .contactDescription {
+    font-size: 0.9rem;
+  }
+
+  .imageCarousel {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .oliveButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactTitle {
+    font-size: 1.75rem;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+  }
+
+  .benefits span {
+    font-size: 0.82rem;
+  }
+
+  .imageOverlay p {
+    font-size: 1.05rem;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .eventImage {
+    animation: none;
+  }
+
+  .oliveButton,
+  .oliveButton span {
+    transition: none;
+  }
+}

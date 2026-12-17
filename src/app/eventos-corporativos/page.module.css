@@ -1,0 +1,607 @@
+
+/* =========================================
+   EVENTOS CORPORATIVOS
+========================================= */
+
+.page {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* =========================================
+   01. HERO
+========================================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 690px;
+  height: min(780px, calc(100vh - 112px));
+  margin-top: 112px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  background: #171d0b;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 15, 5, 0.88) 0%,
+      rgba(10, 15, 5, 0.72) 40%,
+      rgba(10, 15, 5, 0.25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.45) 0%,
+      transparent 35%
+    );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 80px 0 110px;
+
+  color: #ffffff;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 25px;
+
+  color: #dce8bd;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 35px;
+  height: 2px;
+  background: #a6bf62;
+}
+
+.title {
+  max-width: 850px;
+  margin: 0 0 25px;
+
+  color: #ffffff;
+  font-size: clamp(2.8rem, 5.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.title span {
+  color: #c5d99a;
+}
+
+.description {
+  max-width: 650px;
+  margin: 0 0 35px;
+
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+/* BOTONES HERO */
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  padding: 16px 25px;
+
+  border: 1px solid #a6bf62;
+  border-radius: 5px;
+
+  background: #a6bf62;
+  color: #1f2e02;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.primaryButton:hover {
+  background: #c5d99a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(166, 191, 98, 0.25);
+}
+
+.primaryButton span {
+  font-size: 1.3rem;
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 10px;
+
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.secondaryButton:hover {
+  color: #c5d99a;
+}
+
+/* PIE HERO */
+
+.heroFooter {
+  position: absolute;
+  z-index: 2;
+
+  left: 5%;
+  right: 5%;
+  bottom: 30px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.footerLine {
+  width: 45px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* =========================================
+   02. PRESENTACIÓN DEL SERVICIO
+========================================= */
+
+.introSection {
+  padding: 115px 5% 100px;
+  background: #ffffff;
+}
+
+.introContainer {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 85px;
+}
+
+/* CONTENIDO */
+
+.introContent {
+  max-width: 570px;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  margin-bottom: 22px;
+
+  color: #718a3c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.introTitle {
+  margin: 0 0 25px;
+
+  color: #263509;
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -1.3px;
+}
+
+.introTitle span {
+  color: #718a3c;
+}
+
+.introDescription {
+  margin: 0 0 18px;
+
+  color: #666666;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* ENLACE */
+
+.introLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 16px;
+  padding-bottom: 7px;
+
+  border-bottom: 1px solid #718a3c;
+
+  color: #344b12;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: gap 0.3s ease;
+}
+
+.introLink:hover {
+  gap: 19px;
+}
+
+.introLink span {
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   IMAGEN
+========================================= */
+
+.introVisual {
+  position: relative;
+  padding-bottom: 45px;
+}
+
+.introImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e8e8e8;
+}
+
+.introImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.introImageWrapper:hover .introImage {
+  transform: scale(1.04);
+}
+
+/* ETIQUETA VISUAL */
+
+.visualLabel {
+  position: absolute;
+  right: -20px;
+  bottom: 0;
+
+  width: 75%;
+  padding: 25px 28px;
+
+  background: #263509;
+  color: #ffffff;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.visualLabelNumber {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #c5d99a;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.visualLabelText {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PILARES DE SERVICIO
+========================================= */
+
+.pillars {
+  width: min(1200px, 100%);
+  margin: 100px auto 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+
+  border-top: 1px solid #e6e8df;
+  padding-top: 45px;
+}
+
+.pillar {
+  padding-right: 25px;
+}
+
+.pillarNumber {
+  display: block;
+  margin-bottom: 20px;
+
+  color: #8ba34e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pillar h3 {
+  margin: 0 0 13px;
+
+  color: #263509;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.pillar p {
+  margin: 0;
+
+  color: #737373;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 992px) {
+  .hero {
+    min-height: 620px;
+    height: auto;
+  }
+
+  .heroContent {
+    width: 88%;
+    padding: 90px 0 120px;
+  }
+
+  .title {
+    max-width: 700px;
+    font-size: clamp(2.8rem, 6vw, 4rem);
+  }
+
+  .description {
+    max-width: 600px;
+    font-size: 1rem;
+  }
+
+  .introSection {
+    padding: 90px 5%;
+  }
+
+  .introContainer {
+    gap: 45px;
+  }
+
+  .introImageWrapper {
+    height: 400px;
+  }
+
+  .visualLabel {
+    right: -10px;
+    width: 85%;
+  }
+
+  .pillars {
+    gap: 25px;
+  }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 650px;
+    margin-top: 85px;
+  }
+
+  .heroImage {
+    object-position: 60% center;
+  }
+
+  .overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10, 15, 5, 0.85),
+        rgba(10, 15, 5, 0.58)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.55),
+        transparent 70%
+      );
+  }
+
+  .heroContent {
+    width: 88%;
+    padding: 75px 0 110px;
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+
+  .title {
+    font-size: clamp(2.4rem, 8vw, 3.5rem);
+    letter-spacing: -1px;
+  }
+
+  .description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .primaryButton {
+    padding: 15px 22px;
+  }
+
+  .secondaryButton {
+    padding: 10px 0;
+  }
+
+  .heroFooter {
+    bottom: 22px;
+    gap: 10px;
+    font-size: 0.57rem;
+    letter-spacing: 1px;
+  }
+
+  .footerLine {
+    width: 20px;
+  }
+
+  /* PRESENTACIÓN */
+
+  .introSection {
+    padding: 75px 7%;
+  }
+
+  .introContainer {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .introContent {
+    max-width: 100%;
+  }
+
+  .introTitle {
+    font-size: clamp(2.1rem, 7vw, 3rem);
+  }
+
+  .introDescription {
+    font-size: 0.95rem;
+  }
+
+  .introImageWrapper {
+    height: 380px;
+  }
+
+  .visualLabel {
+    right: -8px;
+    width: 85%;
+    padding: 20px;
+  }
+
+  /* PILARES */
+
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 75px;
+    padding-top: 35px;
+  }
+
+  .pillar {
+    padding-right: 0;
+  }
+
+  .pillarNumber {
+    margin-bottom: 12px;
+  }
+}
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 680px;
+  }
+
+  .title {
+    font-size: 2.25rem;
+  }
+
+  .eyebrow {
+    font-size: 0.61rem;
+    letter-spacing: 1.5px;
+  }
+
+  .heroFooter {
+    gap: 7px;
+    font-size: 0.5rem;
+  }
+
+  .footerLine {
+    width: 14px;
+  }
+
+  .introImageWrapper {
+    height: 300px;
+  }
+
+  .visualLabel {
+    width: 90%;
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .secondaryButton,
+  .introLink,
+  .introImage {
+    transition: none;
+  }
+}

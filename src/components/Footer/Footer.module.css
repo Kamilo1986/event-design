@@ -1,0 +1,366 @@
+
+/* ========================================
+   FOOTER BASE
+======================================== */
+
+.footer {
+  position: relative;
+  width: 100%;
+
+  padding: 3rem 0 1.5rem;
+
+  background: #111111;
+  color: #f1f1f1;
+}
+
+.footerContainer {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========================================
+   DISTRIBUCIÓN DE COLUMNAS
+======================================== */
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 40px;
+  align-items: start;
+}
+
+.footerColumn {
+  min-width: 0;
+}
+
+/* ========================================
+   MARCA
+======================================== */
+
+.brandTitle {
+  margin: 0 0 15px;
+
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  color: #ffffff;
+}
+
+.brandDescription {
+  max-width: 340px;
+  margin: 0;
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+
+  color: #d0d0d0;
+}
+
+/* ========================================
+   TÍTULOS DE COLUMNAS
+======================================== */
+
+.columnTitle {
+  margin: 0 0 18px;
+
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  color: #ffffff;
+}
+
+/* ========================================
+   ENLACES DE SERVICIOS
+======================================== */
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.footerLinks a {
+  display: inline-block;
+
+  color: #e1e1e1;
+  font-size: 0.9rem;
+
+  text-decoration: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.footerLinks a:hover {
+  color: var(--olive-100);
+  opacity: 0.85;
+  transform: translateX(3px);
+}
+
+/* ========================================
+   CONTACTO
+======================================== */
+
+.contactItem {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+  margin-bottom: 13px;
+
+  color: #e1e1e1;
+  font-size: 0.9rem;
+}
+
+.contactItem a {
+  color: #e1e1e1;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.contactItem a:hover {
+  color: var(--olive-100);
+  opacity: 0.85;
+  transform: translateX(3px);
+}
+
+.whatsappInlineIcon {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.whatsappInlineIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   REDES SOCIALES
+======================================== */
+
+.socialIcons {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.socialLink {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.socialLink svg {
+  width: 20px;
+  height: 20px;
+}
+
+.instagram {
+  background: linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366
+  );
+}
+
+.facebook {
+  background: #1877f2;
+}
+
+.socialLink:hover {
+  transform: scale(1.15);
+  color: #ffffff;
+}
+
+.instagram:hover {
+  box-shadow: 0 5px 18px rgba(220, 39, 67, 0.4);
+}
+
+.facebook:hover {
+  box-shadow: 0 5px 18px rgba(24, 119, 242, 0.4);
+}
+
+.socialLink:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid var(--olive-100);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   DIVISOR
+======================================== */
+
+.footerDivider {
+  width: 100%;
+  height: 1px;
+
+  margin: 30px 0 20px;
+
+  background: #454545;
+}
+
+/* ========================================
+   COPYRIGHT
+======================================== */
+
+.footerCopyright {
+  text-align: center;
+
+  font-size: 0.85rem;
+  line-height: 1.6;
+
+  color: #d0d0d0;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .footerColumn:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .brandDescription {
+    max-width: 550px;
+  }
+
+  .footerColumn {
+    margin-bottom: 10px;
+  }
+}
+
+/* ========================================
+   MÓVIL
+======================================== */
+
+@media (max-width: 480px) {
+  .footer {
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+  }
+
+  .footerContainer {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .footerColumn:first-child {
+    grid-column: auto;
+  }
+
+  .brandTitle {
+    font-size: 1.2rem;
+  }
+
+  .columnTitle {
+    font-size: 1rem;
+  }
+
+  .brandDescription {
+    margin: 0 auto;
+  }
+
+  .footerLinks {
+    align-items: center;
+  }
+
+  .footerLinks a {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .contactItem {
+    justify-content: center;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .socialIcons {
+    justify-content: center;
+  }
+
+  .footerDivider {
+    margin: 25px 0 18px;
+  }
+
+  .footerCopyright {
+    font-size: 0.78rem;
+  }
+
+  .socialLink {
+    width: 38px;
+    height: 38px;
+  }
+
+  .socialLink svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer a,
+  .socialLink {
+    transition: none;
+  }
+
+  .footerLinks a:hover,
+  .contactItem a:hover,
+  .socialLink:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,161 @@
+
+.experiences {
+  padding: 65px 24px;
+  background: #f5f6f0;
+  color: #252b1d;
+}
+
+.container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 760px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #718b35;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.header h2 {
+  margin: 0 0 15px;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.header h2 span {
+  display: block;
+  color: #718b35;
+}
+
+.header p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #69705f;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e1e5d8;
+  border-radius: 6px;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(35, 47, 20, 0.11);
+}
+
+.imageContainer {
+  position: relative;
+  height: 255px;
+  overflow: hidden;
+  background: #dfe5d4;
+}
+
+.imageContainer img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .imageContainer img {
+  transform: scale(1.045);
+}
+
+.number {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(37, 53, 17, 0.82);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cardContent {
+  padding: 20px 20px 22px;
+}
+
+.cardContent h3 {
+  margin: 0 0 9px;
+  color: #34451e;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cardContent p {
+  margin: 0;
+  color: #69705f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    gap: 14px;
+  }
+
+  .imageContainer {
+    height: 220px;
+  }
+
+  .cardContent {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 700px) {
+  .experiences {
+    padding: 45px 18px;
+  }
+
+  .header {
+    margin-bottom: 25px;
+  }
+
+  .header h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .imageContainer {
+    height: 230px;
+  }
+
+  .cardContent {
+    padding: 18px 19px 20px;
+  }
+}

@@ -1,0 +1,266 @@
+
+.experiences {
+  padding: 70px 24px;
+  background: #f4f7ef;
+  color: #20251a;
+}
+
+.container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 850px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #617b2c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.header h2 {
+  margin: 0 0 17px;
+  font-size: clamp(30px, 3.5vw, 43px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.header h2 span {
+  display: block;
+  color: #718b35;
+}
+
+.header > p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #626d53;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* GRID */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 17px;
+}
+
+/* TARJETAS */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 425px;
+  padding: 25px 16px 22px;
+  overflow: hidden;
+  border: 1px solid #cbd6b8;
+  border-radius: 7px;
+  background: linear-gradient(
+    145deg,
+    #e2eacc 0%,
+    #d6e1c2 55%,
+    #e8eddd 100%
+  );
+  text-align: center;
+  box-shadow: 0 5px 16px rgba(40, 53, 23, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before {
+  position: absolute;
+  top: 0;
+  right: 18%;
+  left: 18%;
+  height: 3px;
+  background: #718b35;
+  content: "";
+  transition: left 0.3s ease, right 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(40, 53, 23, 0.13);
+}
+
+.card:hover::before {
+  right: 0;
+  left: 0;
+}
+
+/* CODIGOS QR */
+
+.qrLink {
+  display: block;
+  width: 195px;
+  max-width: 100%;
+  margin: 5px auto 18px;
+  text-decoration: none;
+}
+
+.qrContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 5px solid #ffffff;
+  border-radius: 5px;
+  background: #01781d;
+  box-shadow: 0 5px 18px rgba(32, 43, 18, 0.12);
+}
+
+.qr {
+  border-radius:20px;
+  object-fit: contain;
+}
+
+/* TEXTOS */
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0 0 10px;
+  color: #29351b;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.description {
+  flex: 1;
+  margin: 0 0 18px;
+  color: #5f6954;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  color: #536d26;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: #283b0e;
+}
+
+.link span {
+  font-size: 15px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    min-height: 420px;
+    padding: 24px 18px;
+  }
+
+  .qrLink {
+    width: 220px;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .experiences {
+    padding: 45px 16px;
+  }
+
+  .header {
+    margin-bottom: 30px;
+  }
+
+  .header h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .header > p {
+    font-size: 13px;
+  }
+
+  /* Una tarjeta por fila */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .card {
+    min-height: auto;
+    padding: 25px 20px;
+  }
+
+  /* QR grande y protagonista */
+  .qrLink {
+    width: min(280px, 82vw);
+    margin: 5px auto 20px;
+  }
+
+  .qrContainer {
+    border-width: 5px;
+    border-radius: 5px;
+  }
+
+  .qr {
+    border-radius: 5px;
+    object-fit: contain;
+  }
+
+  .card h3 {
+    min-height: auto;
+    margin-bottom: 12px;
+    font-size: 17px;
+  }
+
+  .description {
+    max-width: 340px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .link {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+/* CELULARES MUY PEQUEÑOS */
+
+@media (max-width: 360px) {
+  .qrLink {
+    width: 245px;
+    max-width: 85vw;
+  }
+
+  .card {
+    padding: 20px 14px;
+  }
+}

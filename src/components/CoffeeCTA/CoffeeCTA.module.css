@@ -1,0 +1,149 @@
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 24px;
+  background: #293b0d;
+  color: #fff;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #c5d99b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.content h2 {
+  margin: 0 0 17px;
+  font-size: clamp(30px, 4vw, 45px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+}
+
+.content h2 span {
+  display: block;
+  color: #c5d99b;
+}
+
+.content p {
+  max-width: 570px;
+  margin: 0;
+  color: #d4dcc8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 27px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 21px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.primaryButton {
+  gap: 12px;
+  background: #dce8bd;
+  color: #293b0d;
+}
+
+.primaryButton:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.primaryButton span {
+  font-size: 16px;
+}
+
+.secondaryButton {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+.secondaryButton:hover {
+  border-color: #dce8bd;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.decoration {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  color: rgba(220, 232, 189, 0.09);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -4px;
+  text-align: right;
+  user-select: none;
+}
+
+@media (max-width: 700px) {
+  .cta {
+    padding: 48px 20px;
+  }
+
+  .container {
+    display: block;
+  }
+
+  .content h2 {
+    font-size: 31px;
+    letter-spacing: -1px;
+  }
+
+  .content p {
+    font-size: 12px;
+  }
+
+  .decoration {
+    display: none;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    min-height: 46px;
+  }
+}

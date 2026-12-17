@@ -1,0 +1,147 @@
+
+.gallery {
+  padding: 65px 24px;
+  background: #f7f8f3;
+  color: #252b1d;
+}
+
+.container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 750px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #718b35;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.header h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.header h2 span {
+  display: block;
+  color: #718b35;
+}
+
+.header p {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #69705f;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 205px;
+  gap: 14px;
+}
+
+.photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #dfe5d4;
+}
+
+.photo img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.photo:hover img {
+  transform: scale(1.05);
+}
+
+.large {
+  grid-row: span 2;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(20, 29, 12, 0.75) 100%
+  );
+}
+
+.overlay figcaption {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 185px;
+    gap: 12px;
+  }
+
+  .large,
+  .wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    padding: 45px 16px;
+  }
+
+  .header {
+    margin-bottom: 25px;
+  }
+
+  .header h2 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  .grid {
+    grid-auto-rows: 165px;
+    gap: 9px;
+  }
+
+  .overlay {
+    padding: 13px;
+  }
+
+  .overlay figcaption {
+    font-size: 12px;
+  }
+}

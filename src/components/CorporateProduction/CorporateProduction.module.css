@@ -1,0 +1,300 @@
+
+.production {
+  position: relative;
+  padding: 110px 24px;
+  background: #f5f5f0;
+  color: #20251a;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.heading {
+  max-width: 790px;
+  margin-bottom: 65px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #657d27;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.heading h2 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.heading h2 span {
+  display: block;
+  color: #718b35;
+}
+
+.heading > p {
+  max-width: 690px;
+  margin: 0;
+  color: #666b60;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #d9ddcf;
+  border-bottom: 1px solid #d9ddcf;
+}
+
+.area {
+  min-width: 0;
+  padding: 35px 25px 40px;
+  border-right: 1px solid #d9ddcf;
+  transition: background 0.3s ease;
+}
+
+.area:first-child {
+  padding-left: 0;
+}
+
+.area:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.area:hover {
+  background: rgba(113, 139, 53, 0.055);
+}
+
+.areaTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.number {
+  color: #718b35;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: #cbd2bd;
+}
+
+.area h3 {
+  min-height: 58px;
+  margin: 0 0 17px;
+  color: #252b1e;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.area > p {
+  min-height: 125px;
+  margin: 0 0 25px;
+  color: #73776e;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.area ul {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #42483a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.check {
+  flex-shrink: 0;
+  color: #718b35;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 55px;
+  padding: 35px 40px;
+  background: #202b12;
+  color: #fff;
+}
+
+.bottomLabel {
+  display: block;
+  margin-bottom: 10px;
+  color: #b4c88a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.bottom h3 {
+  margin: 0;
+  font-size: clamp(19px, 2.5vw, 27px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cta span {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.cta:hover {
+  background: #dce8bd;
+  color: #202b12;
+}
+
+.cta:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .production {
+    padding: 85px 24px;
+  }
+
+  .areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .area {
+    padding: 30px;
+    border-bottom: 1px solid #d9ddcf;
+  }
+
+  .area:first-child,
+  .area:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .area:nth-child(2) {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .area:nth-child(3),
+  .area:nth-child(4) {
+    border-bottom: none;
+  }
+
+  .area:nth-child(4) {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .area > p {
+    min-height: 95px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .production {
+    padding: 70px 20px;
+  }
+
+  .heading {
+    margin-bottom: 40px;
+  }
+
+  .heading h2 {
+    font-size: 37px;
+    letter-spacing: -1.3px;
+  }
+
+  .heading > p {
+    font-size: 14px;
+  }
+
+  .areas {
+    grid-template-columns: 1fr;
+  }
+
+  .area,
+  .area:first-child,
+  .area:nth-child(2),
+  .area:nth-child(3),
+  .area:nth-child(4) {
+    padding: 28px 0;
+    border-right: none;
+    border-bottom: 1px solid #d9ddcf;
+  }
+
+  .area:last-child {
+    border-bottom: none;
+  }
+
+  .areaTop {
+    margin-bottom: 22px;
+  }
+
+  .area h3 {
+    min-height: auto;
+    font-size: 21px;
+  }
+
+  .area > p {
+    min-height: auto;
+    margin-bottom: 20px;
+  }
+
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 35px;
+    padding: 28px 22px;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

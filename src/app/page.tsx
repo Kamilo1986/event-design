@@ -1,69 +1,78 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+
+import type { Metadata } from "next";
+
+import Hero from "@/components/Hero/Hero";
+import ClientLogos from "@/components/ClientLogos/ClientLogos";
+import Services from "@/components/Services/Services";
+import ServiceCards from "@/components/ServiceCards/ServiceCards";
+import VideoSection from "@/components/VideoSection/VideoSection";
+import About from "@/components/About/About";
+import QRBanner from "@/components/QRBanner/QRBanner";
+import ContactForm from "@/components/ContactForm/ContactForm";
+
+const BASE_URL = "https://eventdesign.com.co";
+
+export const metadata: Metadata = {
+  title: "Event Design | Diseño y Producción Integral de Eventos",
+
+  description:
+    "En Event Design diseñamos y producimos experiencias extraordinarias para marcas y personas. Eventos corporativos, experiencias gastronómicas, café y bodas en Bogotá.",
+
+  alternates: {
+    canonical: BASE_URL,
+  },
+
+  keywords: [
+    "Event Design",
+    "producción integral de eventos",
+    "diseño de experiencias",
+    "organización de eventos en Bogotá",
+    "eventos para marcas",
+    "experiencias gastronómicas",
+    "catering para eventos",
+    "eventos corporativos",
+    "experiencias de café",
+    "diseño de bodas",
+  ],
+
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    url: BASE_URL,
+    siteName: "Event Design",
+    title: "Event Design | Diseño y Producción Integral de Eventos",
+    description:
+      "Creamos experiencias extraordinarias a través del diseño, la gastronomía y la producción integral de eventos.",
+    images: [
+      {
+        url: "/images/og-event-design.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Event Design - Diseño y producción integral de experiencias",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Event Design | Diseño y Producción de Eventos",
+    description:
+      "Diseñamos experiencias corporativas, gastronómicas, de café y bodas en Bogotá.",
+    images: ["/images/og-event-design.jpg"],
+  },
+};
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main>
+      <Hero />
+      <ClientLogos />
+      <Services />
+      <ServiceCards />
+      <VideoSection />
+      <About />
+      <QRBanner />
+      <ContactForm />
+    </main>
   );
 }
