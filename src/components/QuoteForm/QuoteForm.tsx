@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -14,6 +13,7 @@ interface QuoteFormData {
   guests: string;
   city: string;
   details: string;
+  website: string;
 }
 
 declare global {
@@ -32,14 +32,16 @@ const initialFormData: QuoteFormData = {
   guests: "",
   city: "",
   details: "",
+  website: "",
 };
 
-const PHP_ENDPOINT = "https://eventdesign.com.co/send-mail.php";
+const PHP_ENDPOINT = "https://eventdesign.com.co/api/send-mail.php";
 
 export default function QuoteForm() {
   const [formData, setFormData] =
     useState<QuoteFormData>(initialFormData);
 
+  const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -62,12 +64,17 @@ export default function QuoteForm() {
 
     if (loading) return;
 
+    if (!consent) {
+      setErrorMessage(
+        "Debes autorizar el tratamiento de tus datos para continuar."
+      );
+      return;
+    }
+
     setLoading(true);
     setErrorMessage("");
 
     try {
-      // Adaptamos los nombres al formato que actualmente recibe PHP.
-      // También enviamos los campos adicionales del formulario nuevo.
       const payload = {
         nombre: formData.name.trim(),
         email: formData.email.trim(),
@@ -75,11 +82,12 @@ export default function QuoteForm() {
         tipoEvento: formData.eventType,
         cantidad: formData.guests,
         descripcion: formData.details.trim(),
-
         company: formData.company.trim(),
         eventDate: formData.eventDate,
         city: formData.city.trim(),
         origen: "cotizar_evento",
+        consent,
+        website: formData.website,
       };
 
       const response = await fetch(PHP_ENDPOINT, {
@@ -98,8 +106,6 @@ export default function QuoteForm() {
         );
       }
 
-      // La conversión se registra únicamente después
-      // de recibir confirmación exitosa del servicio PHP.
       window.dataLayer = window.dataLayer || [];
 
       window.dataLayer.push({
@@ -108,6 +114,7 @@ export default function QuoteForm() {
       });
 
       setFormData(initialFormData);
+      setConsent(false);
       setSubmitted(true);
     } catch (error) {
       console.error("Error al enviar la cotización:", error);
@@ -177,6 +184,35 @@ export default function QuoteForm() {
               </div>
 
               <form className={styles.form} onSubmit={handleSubmit}>
+                {/* Campo invisible para detectar envíos automatizados */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    width: "1px",
+                    height: "1px",
+                    padding: 0,
+                    margin: "-1px",
+                    overflow: "hidden",
+                    clip: "rect(0, 0, 0, 0)",
+                    whiteSpace: "nowrap",
+                    border: 0,
+                  }}
+                >
+                  <label htmlFor="website">
+                    No completar este campo
+                  </label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    value={formData.website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <div className={styles.field}>
                   <label htmlFor="name">Nombre completo *</label>
                   <input
@@ -244,7 +280,9 @@ export default function QuoteForm() {
                     <option value="" disabled>
                       Selecciona una opción
                     </option>
-                    <option value="corporativo">Evento corporativo</option>
+                    <option value="corporativo">
+                      Evento corporativo
+                    </option>
                     <option value="gastronomico">
                       Experiencia gastronómica
                     </option>
@@ -281,7 +319,9 @@ export default function QuoteForm() {
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="city">Ciudad donde se realizará *</label>
+                  <label htmlFor="city">
+                    Ciudad donde se realizará *
+                  </label>
                   <input
                     id="city"
                     name="city"
@@ -311,7 +351,15 @@ export default function QuoteForm() {
 
                 <div className={`${styles.consent} ${styles.fullWidth}`}>
                   <label>
-                    <input type="checkbox" name="consent" required />
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      checked={consent}
+                      onChange={(event) =>
+                        setConsent(event.target.checked)
+                      }
+                      required
+                    />
                     <span>
                       Autorizo a Event Design a contactarme para atender
                       esta solicitud de cotización. *

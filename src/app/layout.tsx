@@ -7,6 +7,54 @@ import "./globals.css";
 
 const BASE_URL = "https://eventdesign.com.co";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "Event Design",
+      url: BASE_URL,
+      logo: `${BASE_URL}/logo/logo-event-design.png`,
+      description:
+        "Empresa dedicada al diseño, organización y producción integral de eventos corporativos, experiencias gastronómicas, experiencias de café y bodas en Bogotá, Colombia.",
+      areaServed: {
+        "@type": "City",
+        name: "Bogotá",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "Cotizaciones",
+        url: `${BASE_URL}/cotizar-evento`,
+        availableLanguage: ["Spanish"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${BASE_URL}/#website`,
+      url: BASE_URL,
+      name: "Event Design",
+      publisher: {
+        "@id": `${BASE_URL}/#organization`,
+      },
+      inLanguage: "es-CO",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${BASE_URL}/#webpage`,
+      url: BASE_URL,
+      name: "Event Design | Eventos corporativos, catering y bodas",
+      isPartOf: {
+        "@id": `${BASE_URL}/#website`,
+      },
+      about: {
+        "@id": `${BASE_URL}/#organization`,
+      },
+      inLanguage: "es-CO",
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
@@ -73,10 +121,15 @@ export default function RootLayout({
   return (
     <html lang="es" data-scroll-behavior="smooth">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <Navbar />
-
         {children}
-
         <Footer />
         <WhatsappButton />
       </body>
