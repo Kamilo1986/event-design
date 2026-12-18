@@ -1,16 +1,18 @@
 
 {
-  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
-  "version": "1.0",
-  "name": "Event Design",
-  "description": "Información pública sobre servicios de diseño, organización y producción de eventos de Event Design en Bogotá, Colombia.",
-  "homepage": "https://eventdesign.com.co",
-  "contact": {
-    "url": "https://eventdesign.com.co/cotizar-evento"
-  },
-  "capabilities": {
-    "search": false,
-    "tools": false,
-    "resources": false
-  }
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.eventdesign/mcp",
+  "version": "1.0.0",
+  "title": "Event Design",
+  "description": "Consulta servicios y experiencias para eventos de Event Design en Bogotá.",
+  "websiteUrl": "https://eventdesign.com.co",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://eventdesign.com.co/api/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25"
+      ]
+    }
+  ]
 }
