@@ -1,8 +1,8 @@
-
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import WhatsappButton from "@/components/WhatsappButton/WhatsappButton";
+import WebMCPTools from "@/components/WebMCPTools/WebMCPTools";
 import "./globals.css";
 
 const BASE_URL = "https://eventdesign.com.co";
@@ -18,12 +18,27 @@ const structuredData = {
       logo: `${BASE_URL}/logo/logo-event-design.png`,
       description:
         "Empresa dedicada al diseño, organización y producción integral de eventos corporativos, experiencias gastronómicas, experiencias de café y bodas en Bogotá, Colombia.",
+      telephone: "+573151138422",
+      email: "contacto@eventdesign.com.co",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Carrera 38A # 25-81",
+        addressLocality: "Bogotá",
+        addressRegion: "Bogotá D.C.",
+        addressCountry: "CO",
+      },
+      sameAs: [
+        "https://www.instagram.com/eventdesign.em",
+        "https://www.facebook.com/share/14UjDR6DVdp/",
+      ],
       areaServed: {
         "@type": "City",
         name: "Bogotá",
       },
       contactPoint: {
         "@type": "ContactPoint",
+        telephone: "+573151138422",
+        email: "contacto@eventdesign.com.co",
         contactType: "Cotizaciones",
         url: `${BASE_URL}/cotizar-evento`,
         availableLanguage: ["Spanish"],
@@ -127,6 +142,9 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+
+        {/* Registro global de herramientas WebMCP */}
+        <WebMCPTools />
 
         <Navbar />
         {children}
