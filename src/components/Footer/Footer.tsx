@@ -75,6 +75,10 @@ export default function Footer() {
               Más de 20 años creando experiencias memorables
               para compañías y organizaciones.
             </p>
+
+            <p className={styles.brandDescription}>
+              Event Design es el nombre comercial de Corporación Oro Negro S.A.S.
+            </p>
           </div>
 
           {/* COLUMNA 2: SERVICIOS */}
@@ -176,6 +180,11 @@ export default function Footer() {
               <li>
                 <a href="/terminos-y-condiciones">Términos y condiciones</a>
               </li>
+              <li>
+                <a href="/politica-de-tratamiento-de-datos">
+                  Política de tratamiento de datos
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -189,3 +198,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+

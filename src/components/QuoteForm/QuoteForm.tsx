@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import styles from "./QuoteForm.module.css";
 
 interface QuoteFormData {
@@ -35,7 +36,6 @@ const initialFormData: QuoteFormData = {
   website: "",
 };
 
-const PHP_ENDPOINT = "https://eventdesign.com.co/api/send-mail.php";
 
 export default function QuoteForm() {
   const [formData, setFormData] =
@@ -90,7 +90,7 @@ export default function QuoteForm() {
         website: formData.website,
       };
 
-      const response = await fetch(PHP_ENDPOINT, {
+      const response = await fetch("/api/send-quote", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -361,8 +361,19 @@ export default function QuoteForm() {
                       required
                     />
                     <span>
-                      Autorizo a Event Design a contactarme para atender
-                      esta solicitud de cotización. *
+                      Autorizo a Corporación Oro Negro S.A.S., que opera
+                      comercialmente como Event Design, a tratar mis datos
+                      personales para gestionar esta solicitud de cotización
+                      y contactarme en relación con ella. Declaro que he
+                      podido consultar la{" "}
+                      <Link href="/politica-de-tratamiento-de-datos">
+                        Política de tratamiento de datos personales
+                      </Link>{" "}
+                      y los{" "}
+                      <Link href="/terminos-y-condiciones">
+                        Términos y condiciones
+                      </Link>
+                      . *
                     </span>
                   </label>
                 </div>
@@ -387,8 +398,14 @@ export default function QuoteForm() {
                 <div className={styles.formFooter}>
                   <span>* Campos obligatorios</span>
 
+                  <Link
+                    href="/terminos-y-condiciones"
+                    className={styles.termsButton}
+                  >
+                    Leer términos y condiciones
+                  </Link>
+
                   <button
-                    type="submit"
                     className={styles.submitButton}
                     disabled={loading}
                   >
@@ -404,3 +421,4 @@ export default function QuoteForm() {
     </section>
   );
 }
+

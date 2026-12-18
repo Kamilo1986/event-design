@@ -1,4 +1,5 @@
-﻿"use client";
+﻿
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -7,6 +8,10 @@ import { usePathname } from "next/navigation";
 import styles from "./Navbar.module.css";
 
 const navigationLinks = [
+  {
+    label: "Nosotros",
+    href: "/nosotros",
+  },
   {
     label: "Eventos corporativos",
     href: "/eventos-corporativos",

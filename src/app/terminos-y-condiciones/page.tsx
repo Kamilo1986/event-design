@@ -70,10 +70,10 @@ export default function TermsPage() {
           <article className={styles.article}>
             <h2>1. Identificación del sitio web</h2>
             <p>
-              Este sitio web corresponde a Event Design y tiene como
-              finalidad presentar información institucional, servicios
-              de diseño y producción de eventos, experiencias
-              gastronómicas, experiencias de café y eventos sociales.
+              Este sitio web corresponde a Event Design, nombre comercial de
+              Corporación Oro Negro S.A.S., sociedad que opera el sitio
+              y desarrolla actividades relacionadas con la organización
+              y producción de eventos y experiencias gastronómicas.
             </p>
             <p>
               El sitio está disponible en:
@@ -187,10 +187,12 @@ export default function TermsPage() {
               protección de datos personales.
             </p>
             <p>
-              Antes de publicar este documento como versión definitiva,
-              Event Design deberá incorporar y enlazar su política
-              de tratamiento de datos personales, junto con los
-              mecanismos para ejercer los derechos de los titulares.
+              Para conocer las condiciones aplicables al tratamiento de datos
+              personales y los mecanismos para ejercer los derechos de los
+              titulares, consulta nuestra{" "}
+              <Link href="/politica-de-tratamiento-de-datos">
+                Política de tratamiento de datos personales
+              </Link>.
             </p>
           </article>
 
@@ -256,3 +258,4 @@ export default function TermsPage() {
     </main>
   );
 }
+
