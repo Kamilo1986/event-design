@@ -55,12 +55,12 @@ const Hero = () => {
           </p>
 
           <h1 className={styles.heroTitle}>
-            Eventos corporativos estratégicos
-            <br />
-            en Bogotá que elevan la experiencia
-            <br />
-            de marca
-          </h1>
+  Eventos corporativos estratégicos{" "}
+  <br />
+  {" "}en Bogotá que elevan la experiencia{" "}
+  <br />
+  {" "}de marca
+</h1>
 
           <p className={styles.heroSubtitle}>
             Diseñamos, producimos y ejecutamos experiencias corporativas

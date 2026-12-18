@@ -90,6 +90,8 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.5px;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* Descripción */
@@ -166,7 +168,7 @@
   }
 
   .heroInner {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 
   .heroEyebrow {
@@ -175,12 +177,18 @@
   }
 
   .heroTitle {
-    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
     line-height: 1.2;
+    letter-spacing: -0.3px;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
+  /* Conservamos los espacios y los saltos naturales del texto. */
   .heroTitle br {
-    display: none;
+    display: block;
+    content: "";
+    margin-bottom: 0.15rem;
   }
 
   .heroSubtitle {
