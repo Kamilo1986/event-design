@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import Hero from "@/components/Hero/Hero";
 import ClientLogos from "@/components/ClientLogos/ClientLogos";
@@ -73,6 +74,65 @@ export default function Home() {
       <About />
       <QRBanner />
       <ContactForm />
+
+      {/* Enlaces institucionales y legales visibles desde la portada */}
+      <section
+        aria-label="Información institucional y legal"
+        style={{
+          padding: "22px 25px",
+          background: "#f7f8f3",
+          borderTop: "1px solid #e5e9dc",
+        }}
+      >
+        <nav
+          aria-label="Enlaces institucionales y legales"
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "12px 28px",
+            maxWidth: "1180px",
+            margin: "0 auto",
+          }}
+        >
+          <Link
+            href="/nosotros"
+            style={{
+              color: "#354b13",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Conoce más sobre nosotros
+          </Link>
+
+          <Link
+            href="/terminos-y-condiciones"
+            style={{
+              color: "#354b13",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Términos y condiciones
+          </Link>
+
+          <Link
+            href="/politica-de-tratamiento-de-datos"
+            style={{
+              color: "#354b13",
+              fontSize: "12px",
+              fontWeight: 600,
+              textDecoration: "none",
+            }}
+          >
+            Política de tratamiento de datos
+          </Link>
+        </nav>
+      </section>
     </main>
   );
 }
