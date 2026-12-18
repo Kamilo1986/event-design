@@ -1,0 +1,387 @@
+﻿.page {
+  width: 100%;
+  overflow: hidden;
+  color: var(--dark);
+}
+
+.container {
+  width: min(var(--container-width), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.hero {
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(220, 232, 189, 0.17), transparent 38%),
+    linear-gradient(120deg, #1f2e02 0%, #324a03 65%, #4a6506 100%);
+  color: var(--light);
+  padding: 100px 24px;
+}
+
+.heroContent {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--olive-600);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow,
+.objective .eyebrow {
+  color: var(--olive-100);
+}
+
+.hero h1 {
+  max-width: 850px;
+  margin-bottom: 24px;
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  max-width: 650px;
+  margin-bottom: 34px;
+  color: #e5e9dc;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 23px;
+  border: 1px solid var(--olive-100);
+  border-radius: 3px;
+  background: var(--olive-100);
+  color: var(--olive-900);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.primaryButton:hover {
+  background: transparent;
+  color: var(--light);
+  transform: translateY(-2px);
+}
+
+.introduction {
+  padding: 105px 0;
+}
+
+.sectionHeading {
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.sectionHeading h2 {
+  color: var(--olive-900);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.introductionText {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 1000px;
+}
+
+.introductionText p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.introductionText strong {
+  color: var(--olive-800);
+}
+
+.experience {
+  padding: 85px 0 75px;
+  background: #f5f6f1;
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.experienceCard {
+  padding: 42px;
+  border-left: 3px solid var(--olive-600);
+  background: var(--light);
+}
+
+.number {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--olive-700);
+  font-size: clamp(2.7rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.experienceCard h3 {
+  margin-bottom: 12px;
+  color: var(--olive-900);
+  font-size: 1.2rem;
+}
+
+.experienceCard p {
+  color: #666;
+  line-height: 1.7;
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--gray-500);
+  font-size: 0.78rem;
+}
+
+.principles {
+  padding: 105px 0;
+}
+
+.principlesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.principleCard {
+  min-height: 260px;
+  padding: 32px;
+  border: 1px solid var(--gray-200);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.principleCard:hover {
+  border-color: var(--olive-600);
+  transform: translateY(-4px);
+}
+
+.cardNumber {
+  display: block;
+  margin-bottom: 32px;
+  color: var(--olive-600);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.principleCard h3 {
+  margin-bottom: 14px;
+  color: var(--olive-900);
+  font-size: 1.25rem;
+}
+
+.principleCard p {
+  color: #666;
+  font-size: 0.93rem;
+  line-height: 1.8;
+}
+
+.objective {
+  padding: 100px 24px;
+  background: var(--olive-900);
+  color: var(--light);
+}
+
+.objectiveContent {
+  max-width: 850px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.objective h2 {
+  margin-bottom: 22px;
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  line-height: 1.2;
+}
+
+.objective p {
+  max-width: 650px;
+  margin-inline: auto;
+  color: #e1e8d3;
+  line-height: 1.8;
+}
+
+.services {
+  padding: 105px 0;
+  background: #f8f8f6;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.serviceLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 105px;
+  padding: 25px;
+  border: 1px solid var(--gray-200);
+  background: var(--light);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.serviceLink:hover {
+  border-color: var(--olive-600);
+  background: #f5f7ef;
+}
+
+.serviceLink > span:first-child {
+  color: var(--olive-600);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.serviceLink h3 {
+  color: var(--olive-900);
+  font-size: 1.05rem;
+}
+
+.arrow {
+  margin-left: auto;
+  color: var(--olive-600);
+  font-size: 1.3rem;
+}
+
+.cta {
+  padding: 100px 24px;
+  background: var(--light);
+}
+
+.ctaContent {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta h2 {
+  margin-bottom: 20px;
+  color: var(--olive-900);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.cta p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.cta .primaryButton {
+  background: var(--olive-700);
+  border-color: var(--olive-700);
+  color: var(--light);
+}
+
+.cta .primaryButton:hover {
+  background: transparent;
+  color: var(--olive-700);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 450px;
+    padding-block: 80px;
+  }
+
+  .introduction,
+  .principles,
+  .services {
+    padding-block: 75px;
+  }
+
+  .introductionText {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .principlesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .principleCard {
+    min-height: auto;
+  }
+
+  .experienceCard {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: min(100% - 36px, var(--container-width));
+  }
+
+  .hero {
+    min-height: 430px;
+    padding-inline: 20px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .experienceGrid,
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience {
+    padding-block: 60px;
+  }
+
+  .experienceCard {
+    padding: 25px;
+  }
+
+  .objective,
+  .cta {
+    padding-block: 75px;
+  }
+
+  .serviceLink {
+    min-height: 90px;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .principleCard,
+  .serviceLink {
+    transition: none;
+  }
+
+  .primaryButton:hover,
+  .principleCard:hover {
+    transform: none;
+  }
+}

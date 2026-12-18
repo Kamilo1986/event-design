@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -21,7 +20,7 @@ const navigationLinks = [
     href: "/experiencias-de-cafe",
   },
   {
-    label: "Wedding Design",
+    label: "Event Wedding",
     href: "/event-wedding",
   },
 ];
@@ -32,11 +31,12 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const isRouteActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className={styles.navbar}>
       <div className={styles.container}>
-        {/* IDENTIDAD DE MARCA */}
-
         <Link
           href="/"
           className={styles.brand}
@@ -54,16 +54,14 @@ export default function Navbar() {
 
           <div className={styles.brandInfo}>
             <span className={styles.brandName}>
-              Event-Design
+              Event Design
             </span>
 
             <span className={styles.brandSubtitle}>
-              Catering & Producción Gastronómica
+              Eventos Corporativos & Experiencias
             </span>
           </div>
         </Link>
-
-        {/* BOTÓN MENÚ MÓVIL */}
 
         <button
           type="button"
@@ -78,8 +76,6 @@ export default function Navbar() {
           <span className={menuOpen ? styles.barOpen3 : styles.bar} />
         </button>
 
-        {/* NAVEGACIÓN */}
-
         <nav
           id="main-navigation"
           className={`${styles.navigation} ${
@@ -89,7 +85,7 @@ export default function Navbar() {
         >
           <ul className={styles.navList}>
             {navigationLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = isRouteActive(link.href);
 
               return (
                 <li key={link.href} className={styles.navItem}>
@@ -107,8 +103,6 @@ export default function Navbar() {
               );
             })}
           </ul>
-
-          {/* BOTÓN COTIZAR */}
 
           <Link
             href="/cotizar-evento"

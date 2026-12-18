@@ -1,0 +1,163 @@
+﻿.page {
+  width: 100%;
+  color: var(--dark);
+}
+
+.hero {
+  padding: 90px 24px;
+  background: linear-gradient(120deg, #1f2e02 0%, #324a03 65%, #4a6506 100%);
+  color: var(--light);
+}
+
+.heroContent {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--olive-100);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #e5e9dc;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.document {
+  padding: 75px 24px 100px;
+  background: #fff;
+}
+
+.documentContainer {
+  max-width: 850px;
+  margin-inline: auto;
+}
+
+.notice {
+  margin-bottom: 35px;
+  padding: 22px 25px;
+  border-left: 4px solid var(--olive-600);
+  background: #f2f5eb;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--olive-900);
+  font-size: 0.95rem;
+}
+
+.notice p {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.introduction {
+  margin-bottom: 45px;
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.introduction strong {
+  color: var(--olive-800);
+}
+
+.article {
+  margin-bottom: 35px;
+}
+
+.article h2 {
+  margin-bottom: 13px;
+  color: var(--olive-900);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.article p,
+.article li {
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 0.96rem;
+  line-height: 1.9;
+}
+
+.article ul {
+  margin: 15px 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.article li {
+  padding-left: 5px;
+}
+
+.article a,
+.documentFooter a:not(.backLink) {
+  color: var(--olive-700);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.article a:hover,
+.documentFooter a:hover {
+  text-decoration: underline;
+}
+
+.documentFooter {
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.documentFooter p {
+  margin-bottom: 20px;
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.backLink {
+  display: inline-block;
+  color: var(--olive-700);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 70px 20px;
+  }
+
+  .document {
+    padding: 55px 20px 75px;
+  }
+
+  .notice {
+    padding: 18px;
+  }
+
+  .article h2 {
+    font-size: 1.15rem;
+  }
+
+  .article p,
+  .article li {
+    font-size: 0.92rem;
+  }
+}

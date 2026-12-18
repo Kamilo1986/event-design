@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import styles from "./Footer.module.css";
 
@@ -17,24 +16,8 @@ declare global {
 function InstagramIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect
-        x="3"
-        y="3"
-        width="18"
-        height="18"
-        rx="5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <circle
-        cx="12"
-        cy="12"
-        r="4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
       <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
     </svg>
   );
@@ -81,14 +64,10 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerContainer}>
-
         <div className={styles.footerGrid}>
-
           {/* COLUMNA 1: MARCA */}
           <div className={styles.footerColumn}>
-            <h2 className={styles.brandTitle}>
-              Event Design
-            </h2>
+            <h2 className={styles.brandTitle}>Event Design</h2>
 
             <p className={styles.brandDescription}>
               Producción estratégica de eventos empresariales,
@@ -100,46 +79,33 @@ export default function Footer() {
 
           {/* COLUMNA 2: SERVICIOS */}
           <div className={styles.footerColumn}>
-            <h3 className={styles.columnTitle}>
-              Servicios
-            </h3>
+            <h3 className={styles.columnTitle}>Servicios</h3>
 
             <ul className={styles.footerLinks}>
               <li>
-                <a href="/#services">
-                  Eventos empresariales
-                </a>
+                <a href="/eventos-corporativos">Eventos corporativos</a>
               </li>
-
               <li>
-                <a href="/#services">
-                  Catering corporativo
-                </a>
+                <a href="/experiencias-gastronomicas">Experiencias gastronómicas</a>
               </li>
-
               <li>
-                <a href="/#services">
-                  Activaciones de marca
-                </a>
+                <a href="/experiencias-de-cafe">Experiencias de café</a>
               </li>
-
               <li>
-                <a href="/#contact">
-                  Solicitar propuesta
-                </a>
+                <a href="/event-wedding">Event Wedding</a>
+              </li>
+              <li>
+                <a href="/cotizar-evento">Cotizar evento</a>
               </li>
             </ul>
           </div>
 
           {/* COLUMNA 3: CONTACTO */}
           <div className={styles.footerColumn}>
-            <h3 className={styles.columnTitle}>
-              Contacto
-            </h3>
+            <h3 className={styles.columnTitle}>Contacto</h3>
 
             <div className={styles.contactItem}>
               <span aria-hidden="true">📧</span>
-
               <a
                 href="mailto:contacto@eventdesign.com.co?subject=Solicitud%20de%20evento%20empresarial"
                 aria-label="Enviar correo para cotizar evento empresarial"
@@ -150,7 +116,6 @@ export default function Footer() {
 
             <div className={styles.contactItem}>
               <span aria-hidden="true">📞</span>
-
               <a
                 href="tel:+573151138422"
                 aria-label="Llamar para cotizar evento empresarial"
@@ -164,7 +129,6 @@ export default function Footer() {
               <span className={styles.whatsappInlineIcon}>
                 <WhatsAppIcon />
               </span>
-
               <a
                 href="https://wa.me/573151138422?text=Hola,%20quiero%20cotizar%20un%20evento%20empresarial."
                 target="_blank"
@@ -175,7 +139,6 @@ export default function Footer() {
               </a>
             </div>
 
-            {/* REDES SOCIALES */}
             <div className={styles.socialIcons}>
               <a
                 href="https://www.instagram.com/eventdesign.em"
@@ -199,16 +162,29 @@ export default function Footer() {
             </div>
           </div>
 
+          {/* COLUMNA 4: INFORMACIÓN */}
+          <div className={styles.footerColumn}>
+            <h3 className={styles.columnTitle}>Información</h3>
+
+            <ul className={styles.footerLinks}>
+              <li>
+                <a href="/nosotros">Nosotros</a>
+              </li>
+              <li>
+                <a href="/contacto">Contacto</a>
+              </li>
+              <li>
+                <a href="/terminos-y-condiciones">Términos y condiciones</a>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* DIVISOR */}
         <div className={styles.footerDivider} />
 
-        {/* DERECHOS RESERVADOS */}
         <div className={styles.footerCopyright}>
           © {currentYear} Event Design · Producción de eventos y catering corporativo
         </div>
-
       </div>
     </footer>
   );
