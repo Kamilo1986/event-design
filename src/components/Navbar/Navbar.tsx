@@ -25,7 +25,7 @@ const navigationLinks = [
     href: "/experiencias-de-cafe",
   },
   {
-    label: "Event Wedding",
+    label: "Wedding Design",
     href: "/event-wedding",
   },
 ];
